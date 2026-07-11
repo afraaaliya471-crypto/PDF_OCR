@@ -1,0 +1,8 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.log
+backend/storage/uploads/*
+!backend/storage/uploads/.gitkeep
+.env

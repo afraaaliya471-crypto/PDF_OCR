@@ -1,0 +1,202 @@
+/* ---------------------------------------------------------
+   Design tokens
+   ---------------------------------------------------------
+   ink       — near-black slate, primary text
+   paper     — cool neutral background (not cream)
+   panel     — card surface
+   line      — hairline borders
+   accent    — deep teal, primary action / active state
+   accent-soft — teal tint for backgrounds
+   flag      — muted ochre, used sparingly for "needs attention" / locked
+   success / danger — status colors
+------------------------------------------------------------ */
+:root{
+  --ink:#14181D;
+  --paper:#F2F4F1;
+  --panel:#FFFFFF;
+  --line:#DBDED6;
+  --text-secondary:#5C6560;
+  --accent:#1F5F5B;
+  --accent-soft:#E1ECEA;
+  --flag:#B98A22;
+  --flag-soft:#F5ECD8;
+  --success:#2E7D4F;
+  --danger:#B23B3B;
+  --danger-soft:#F6E7E5;
+  --radius:10px;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'IBM Plex Sans', -apple-system, sans-serif;
+  font-size:14px;
+  -webkit-font-smoothing:antialiased;
+}
+
+.frame{ max-width:1180px; margin:0 auto; padding:28px 32px 56px; }
+
+/* ---------- Topbar ---------- */
+.topbar{
+  display:flex; align-items:flex-end; justify-content:space-between;
+  margin-bottom:22px;
+}
+.eyebrow{
+  font-family:'Space Grotesk',sans-serif; font-size:11px; font-weight:600;
+  text-transform:uppercase; letter-spacing:.09em; color:var(--accent);
+}
+.topbar h1{
+  font-family:'Space Grotesk',sans-serif; font-size:24px; font-weight:700;
+  margin:6px 0 0;
+}
+.build-tag{
+  font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--text-secondary);
+  border:1px solid var(--line); border-radius:20px; padding:5px 12px; white-space:nowrap;
+}
+
+/* ---------- Pipeline stepper ---------- */
+.pipeline{
+  list-style:none; display:flex; margin:0 0 24px; padding:0;
+  background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+  overflow:hidden;
+}
+.step{
+  flex:1; display:flex; align-items:center; gap:10px; padding:14px 18px;
+  border-right:1px solid var(--line); position:relative;
+}
+.step:last-child{ border-right:none; }
+.step-index{
+  font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--text-secondary);
+}
+.step-label{ font-size:13px; font-weight:500; flex:1; }
+.step-state{
+  width:9px; height:9px; border-radius:50%; background:var(--line); flex-shrink:0;
+  transition:background .2s;
+}
+.step-state[data-state="active"]{ background:var(--flag); animation:pulse 1s infinite ease-in-out; }
+.step-state[data-state="done"]{ background:var(--success); }
+@keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:.4; } }
+
+.step.locked{ opacity:.55; background:#FAFAF8; }
+.step-tag{
+  font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--flag);
+  background:var(--flag-soft); border-radius:12px; padding:3px 8px; white-space:nowrap;
+}
+
+/* ---------- Workspace ---------- */
+.workspace{ display:grid; grid-template-columns:340px 1fr; gap:18px; align-items:start; }
+
+.panel{
+  background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+  padding:20px;
+}
+.panel-title{
+  font-family:'Space Grotesk',sans-serif; font-size:13px; font-weight:600;
+  margin:0 0 14px; text-transform:uppercase; letter-spacing:.04em; color:var(--text-secondary);
+}
+
+/* ---------- Intake panel ---------- */
+.dropzone{
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  border:1.5px dashed var(--line); border-radius:var(--radius);
+  padding:28px 14px; cursor:pointer; color:var(--text-secondary);
+  transition:border-color .15s, background .15s, color .15s;
+}
+.dropzone:hover, .dropzone.drag{
+  border-color:var(--accent); background:var(--accent-soft); color:var(--accent);
+}
+.drop-primary{ font-size:13px; font-weight:500; color:var(--ink); margin-top:4px; }
+.drop-hint{ font-size:11.5px; }
+
+.file-chip{
+  display:none; align-items:flex-start; gap:10px; margin-top:12px;
+  border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:var(--paper);
+}
+.file-chip svg{ color:var(--accent); flex-shrink:0; margin-top:2px; }
+.file-chip strong{ display:block; font-size:12.5px; font-weight:500; word-break:break-all; }
+.file-chip span{ font-size:11.5px; color:var(--text-secondary); }
+
+button[type="submit"]{
+  width:100%; margin-top:14px; padding:11px; border:none; border-radius:8px;
+  background:var(--ink); color:#fff; font-family:'Space Grotesk',sans-serif;
+  font-weight:600; font-size:13px; cursor:pointer; transition:background .15s;
+}
+button[type="submit"]:hover:not(:disabled){ background:var(--accent); }
+button[type="submit"]:disabled{ background:#C3C7C0; cursor:not-allowed; }
+
+.status-line{
+  margin-top:14px; font-family:'IBM Plex Mono',monospace; font-size:12px;
+  color:var(--text-secondary); min-height:16px; line-height:1.6;
+}
+.status-line.error{ color:var(--danger); }
+.status-line.success{ color:var(--success); }
+
+/* ---------- Console panel ---------- */
+.console{ min-height:420px; display:flex; flex-direction:column; }
+.console-head{ display:flex; align-items:center; justify-content:space-between; }
+.page-tabs{ display:flex; gap:6px; }
+.page-tab{
+  font-family:'IBM Plex Mono',monospace; font-size:11.5px; padding:5px 11px;
+  border:1px solid var(--line); border-radius:6px; background:var(--panel);
+  cursor:pointer; color:var(--text-secondary);
+}
+.page-tab.active{ background:var(--ink); color:#fff; border-color:var(--ink); }
+
+.console-body{
+  flex:1; background:#12161B; border-radius:8px; margin-top:14px;
+  padding:16px 18px; overflow:auto; max-height:520px;
+}
+.empty-state{ color:#7A8480; padding:20px 4px; }
+.empty-state p{ margin:0 0 6px; font-size:13px; }
+.empty-state .muted{ font-size:12px; color:#5C6560; max-width:360px; line-height:1.6; }
+
+.log-line{
+  display:flex; gap:14px; font-family:'IBM Plex Mono',monospace; font-size:12.5px;
+  line-height:1.75; color:#E4E7E2; white-space:pre-wrap; word-break:break-word;
+}
+.log-line .ln{ color:#4B534E; user-select:none; flex-shrink:0; width:26px; text-align:right; }
+
+.review-panel{ margin-top:18px; }
+.review-head{ display:flex; justify-content:space-between; gap:20px; align-items:flex-start; }
+.review-head .panel-title{ margin-bottom:5px; }
+.review-head p{ margin:0 0 20px; color:var(--text-secondary); }
+.review-badge{ background:var(--flag-soft); color:#806016; border-radius:20px; padding:6px 11px; font-size:11px; font-weight:600; }
+.field-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 18px; }
+.field{ display:flex; flex-direction:column; gap:6px; }
+.field span{ font-size:12px; font-weight:600; color:var(--text-secondary); }
+.field input,.items-table input{ width:100%; border:1px solid var(--line); border-radius:7px; padding:9px 10px; font:inherit; color:var(--ink); background:#fff; }
+.field input:focus,.items-table input:focus{ outline:2px solid var(--accent-soft); border-color:var(--accent); }
+.review-panel h3{ font-family:'Space Grotesk',sans-serif; font-size:13px; margin:24px 0 10px; }
+.table-wrap{ overflow-x:auto; }
+.items-table{ width:100%; border-collapse:collapse; min-width:650px; }
+.items-table th{ text-align:left; color:var(--text-secondary); font-size:11px; padding:8px; border-bottom:1px solid var(--line); }
+.items-table td{ padding:7px 4px; }
+.items-table th:first-child{ width:45%; }
+.remove-row{ border:0; background:transparent; color:var(--danger); font-size:20px; cursor:pointer; }
+.review-actions{ display:flex; justify-content:space-between; gap:12px; margin-top:16px; }
+.secondary-btn,.confirm-btn{ border-radius:8px; padding:10px 14px; font:600 13px 'Space Grotesk',sans-serif; cursor:pointer; }
+.secondary-btn{ border:1px solid var(--line); background:#fff; color:var(--ink); }
+.confirm-btn{ border:0; background:var(--accent); color:#fff; }
+#reviewForm .confirm-btn{ width:auto; margin:0; padding:10px 16px; background:var(--accent); }
+.review-message{ color:var(--success); margin-top:12px; font-size:12px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width:840px){
+  .workspace{ grid-template-columns:1fr; }
+  .pipeline{ flex-wrap:wrap; }
+  .step{ flex:1 1 50%; border-bottom:1px solid var(--line); }
+  .field-grid{ grid-template-columns:1fr; }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce){
+  .step-state[data-state="active"]{ animation:none; }
+}
+
+/* Visible keyboard focus */
+a:focus-visible, button:focus-visible, label:focus-visible, .page-tab:focus-visible{
+  outline:2px solid var(--accent); outline-offset:2px;
+}

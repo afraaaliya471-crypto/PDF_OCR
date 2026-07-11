@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Document Intake — Stage 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="frame">
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="eyebrow">Tanseeq &middot; Document Intake</span>
+        <h1>Invoice &amp; Contract Reader</h1>
+      </div>
+      <span class="build-tag">Prototype — Stage 1 of 4</span>
+    </header>
+
+    <!-- Real pipeline stepper: reflects actual processing stages, not decoration -->
+    <ol class="pipeline" id="pipeline">
+      <li class="step" data-step="upload">
+        <span class="step-index">01</span>
+        <span class="step-label">Upload</span>
+        <span class="step-state" data-state="pending"></span>
+      </li>
+      <li class="step" data-step="rasterize">
+        <span class="step-index">02</span>
+        <span class="step-label">Convert to images</span>
+        <span class="step-state" data-state="pending"></span>
+      </li>
+      <li class="step" data-step="ocr">
+        <span class="step-index">03</span>
+        <span class="step-label">Run OCR</span>
+        <span class="step-state" data-state="pending"></span>
+      </li>
+      <li class="step" data-step="extract">
+        <span class="step-index">04</span>
+        <span class="step-label">Extract fields</span>
+        <span class="step-state" data-state="pending"></span>
+      </li>
+    </ol>
+
+    <main class="workspace">
+
+      <!-- LEFT: Intake -->
+      <section class="panel intake">
+        <h2 class="panel-title">Source document</h2>
+
+        <form id="uploadForm">
+          <label class="dropzone" id="dropzone" for="fileInput">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M12 16V4M12 4L7 9M12 4l5 5M4 20h16"/>
+            </svg>
+            <span class="drop-primary">Drop a file or click to browse</span>
+            <span class="drop-hint">PDF, PNG, or JPG — up to 20MB</span>
+          </label>
+          <input type="file" id="fileInput" accept="application/pdf,image/png,image/jpeg" hidden required>
+
+          <div class="file-chip" id="fileChip" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+            <div>
+              <strong id="fileName"></strong>
+              <span id="fileMeta"></span>
+            </div>
+          </div>
+
+          <button type="submit" id="runBtn" disabled>Run OCR</button>
+        </form>
+
+        <div class="status-line" id="statusLine" aria-live="polite"></div>
+      </section>
+
+      <!-- RIGHT: Console output -->
+      <section class="panel console">
+        <div class="console-head">
+          <h2 class="panel-title">OCR output</h2>
+          <div class="page-tabs" id="pageTabs"></div>
+        </div>
+
+        <div class="console-body" id="consoleBody">
+          <div class="empty-state">
+            <p>Nothing read yet.</p>
+            <p class="muted">Upload a document on the left to see exactly what the OCR engine can read from it, page by page.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <section class="panel review-panel" id="reviewPanel" hidden>
+      <div class="review-head">
+        <div><h2 class="panel-title">Extracted fields</h2><p>Review and correct the values before submission.</p></div>
+        <span class="review-badge">Needs review</span>
+      </div>
+      <form id="reviewForm">
+        <div class="field-grid" id="fieldGrid"></div>
+        <h3>Line items</h3>
+        <div class="table-wrap"><table class="items-table">
+          <thead><tr><th>Description</th><th>Qty</th><th>Unit price</th><th>Amount</th><th></th></tr></thead>
+          <tbody id="lineItemsBody"></tbody>
+        </table></div>
+        <div class="review-actions"><button type="button" id="addItemBtn" class="secondary-btn">+ Add line</button><button type="submit" class="confirm-btn">Confirm reviewed data</button></div>
+        <div class="review-message" id="reviewMessage"></div>
+      </form>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
