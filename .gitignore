@@ -1,8 +1,31 @@
+# Python
 venv/
 .venv/
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+
+# Environment
+.env
+.env.*
+
+# Logs
 *.log
+
+# Database (local dev only — swap for managed DB in production)
+backend/storage/intake.db
+
+# Uploads (files uploaded at runtime, not source code)
 backend/storage/uploads/*
 !backend/storage/uploads/.gitkeep
-.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

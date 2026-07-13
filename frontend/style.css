@@ -200,3 +200,8 @@ button[type="submit"]:disabled{ background:#C3C7C0; cursor:not-allowed; }
 a:focus-visible, button:focus-visible, label:focus-visible, .page-tab:focus-visible{
   outline:2px solid var(--accent); outline-offset:2px;
 }
+
+/* Review message states */
+.review-message{ margin-top:1rem; font-size:.9rem; min-height:1.4em; }
+.review-message.success{ color:#16a34a; }
+.review-message.error{ color:#dc2626; }

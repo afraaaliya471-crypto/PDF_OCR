@@ -11,7 +11,7 @@ from PIL import Image
 import pytesseract
 
 # On Windows, if Tesseract isn't on your PATH, uncomment and set this:
-# pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
 
 
 def run_ocr(image: Image.Image) -> str:
